@@ -1,0 +1,73 @@
+{
+  "username": "PialBarua1999",
+  "generated_at": "2026-11-30T00:00:00+00:00",
+  "source": "Seeded from résumé and accessible public project READMEs; daily job replaces with live metadata",
+  "repos": [
+    {
+      "name": "PACE-GPU",
+      "description": "A reproducible research framework for latency-constrained carbon-aware GPU inference scheduling, comparative simulation and evaluation.",
+      "html_url": "https://github.com/PialBarua1999/PACE-GPU",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "GeoFIS-FL",
+      "description": "Geography-aware federated learning simulation for freshwater invasive-species monitoring research.",
+      "html_url": "https://github.com/PialBarua1999/GeoFIS-FL",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "Brain_MRI_XAI_Research",
+      "description": "Source-level duplicate audit for MRI images; modelling and clinical validation pending.",
+      "html_url": "https://github.com/PialBarua1999/Brain_MRI_XAI_Research",
+      "language": "Other",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "carbon-aware-des",
+      "description": "Python discrete-event simulations of FIFO, EDF and carbon-aware scheduling on synthetic traces.",
+      "html_url": "https://github.com/PialBarua1999/carbon-aware-des",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "ml-model-benchmarking",
+      "description": "Reproducible, leakage-aware machine-learning evaluation toolkit.",
+      "html_url": "https://github.com/PialBarua1999/ml-model-benchmarking",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "pedagogical-triad-framework",
+      "description": "Reproducible research framework linking educational philosophy, digital literacy and equity.",
+      "html_url": "https://github.com/PialBarua1999/pedagogical-triad-framework",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "",
+      "fork": false,
+      "archived": false,
+      "private": false
+    }
+  ]
+}

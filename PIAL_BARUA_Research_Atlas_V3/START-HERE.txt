@@ -1,0 +1,23 @@
+PIAL BARUA · CINEMATIC RESEARCH ATLAS · V3
+================================================
+
+START LOCALLY
+1. Extract the ZIP and open this folder in VS Code.
+2. In VS Code Terminal run: py -3.15 --version
+   (Verify that your own installation says Python 3.15.2.)
+3. Run: py -3.15 -m http.server 8000
+4. Open: http://localhost:8000/
+
+FREE HOSTING
+Create a new PUBLIC GitHub repository called pial-research-portfolio.
+Upload the CONTENTS of this folder, including hidden .github directory.
+Then Settings > Pages > Source: GitHub Actions.
+
+AUTOMATED RESEARCH EVIDENCE
+New public repositories appear in the live gallery automatically.
+The daily Actions workflow fetches public README and optional
+portfolio.research.json files and produces source-matched research briefs.
+Every excerpt is linked to a commit. Artifact SHA-256 matching does not
+mean a scientific result, novelty claim or clinical finding is validated.
+
+OPEN README-BN.md for full Bangla setup and responsible-research details.

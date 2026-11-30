@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "fields": {
+    "goal": {
+      "source": "README.md",
+      "quote": "Replace with the exact research objective sentence already written in your README and at least 24 characters long."
+    },
+    "methodology": {
+      "source": "README.md",
+      "quote": "Replace with the exact methodology text already written in your public README, without altering the original wording."
+    },
+    "contribution": {
+      "source": "README.md",
+      "quote": "Replace with the author-described proposed contribution, not an unverified claim that it is the first worldwide."
+    },
+    "limitations": {
+      "source": "README.md",
+      "quote": "Replace with the exact statement of current limitations and boundaries from your public README."
+    },
+    "future_work": {
+      "source": "README.md",
+      "quote": "Replace with the exact future research plan from your public README; do not label it completed."
+    }
+  },
+  "results": []
+}

@@ -1,0 +1,56 @@
+name: Publish Portfolio + Refresh Public GitHub Projects
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *' # daily UTC; GitHub may delay scheduled jobs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+      - name: Use Python 3.15
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+      - name: Validate research portfolio
+        run: python -m unittest discover -s tests -v
+      - name: Snapshot public GitHub repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/sync_github.py
+      - name: Auto-review source evidence for public research repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/audit_research.py
+      - name: Assemble static publish directory
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js content.js dist/
+          cp -R assets data dist/
+          touch dist/.nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

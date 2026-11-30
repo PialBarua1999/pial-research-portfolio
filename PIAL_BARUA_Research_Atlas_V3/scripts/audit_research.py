@@ -165,8 +165,11 @@ def audit_one_repo(repo: dict, sha: str, get_file) -> dict:
         'title': excerpt(repo.get('description') or name, 120),
         'fields': {},
         'results': [],
-        'audit_state': 'readme_not_available',
+         'audit_state': 'readme_not_available',
         'note': 'Repository excerpts are author-reported and not independently reproduced.',
+        'source_checked_fields': 0,
+        'source_checked_artifacts': 0,
+        
     }
     readme = get_file('README.md')
     if not readme:

@@ -1,0 +1,74 @@
+
+name: Publish Pial Barua Research Portfolio
+
+on:
+  push:
+    branches:
+      - main
+
+  schedule:
+    - cron: '17 3 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.15
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+
+      - name: Validate portfolio
+        working-directory: PIAL_BARUA_Research_Atlas_V3
+        run: python -m unittest discover -s tests -v
+
+      - name: Sync GitHub repositories
+        working-directory: PIAL_BARUA_Research_Atlas_V3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/sync_github.py
+
+      - name: Audit research evidence
+        working-directory: PIAL_BARUA_Research_Atlas_V3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/audit_research.py
+
+      - name: Build website
+        working-directory: PIAL_BARUA_Research_Atlas_V3
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js content.js dist/
+          cp -R assets data dist/
+          touch dist/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: PIAL_BARUA_Research_Atlas_V3/dist
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
